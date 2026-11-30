@@ -17,14 +17,20 @@ microphone instead.
 - Browser calls (Google Meet, Microsoft Teams, Zoom and Webex in Chrome or Edge tabs) through the browser
   extension in `extension/`, which talks to the app over a WebSocket on 127.0.0.1 only. The extension is not in
   the Chrome Web Store or Edge Add-ons; to try it, load it from this source (below).
-- An iPhone remote (`ios/`), which is not released. It pairs with the Mac by QR code over the local network
+- An iPhone, iPad, Apple Watch and Apple Vision Pro remote (`ios/`), which is not released. It pairs with the Mac by QR code over the local network
   (`docs/remote-protocol.md`). Its server on the Mac, port 47214, stays closed until you choose **Pair iPhone…**
   in Squelch's menu; **Turn Off iPhone Remote** closes it again.
 
 ## Download
 
-ForIT's signed and notarized build is a free download from this repository's Releases page. It does not update
-itself, so check Releases for new versions. This repository is the source for those builds.
+Squelch is free and open source under GPL-3.0-only. Build it yourself, or download the signed and
+notarized Mac build from this repository's Releases page. It does not update itself, so check Releases
+for new versions.
+
+The signed iPhone and iPad build is 99¢ (USD) on the App Store once released; it is currently in review.
+The native Apple Vision Pro build is not yet available.
+
+Tips are welcome.
 
 ## Building the Mac app from source
 
