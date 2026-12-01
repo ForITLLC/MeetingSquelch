@@ -24,8 +24,18 @@ later, Apple silicon and Intel; older macOS versions have not been verified in r
 4. Press **Control + Option + Command + M** to mute or unmute. The old Shift chord is retained as a
    compatibility alias when using the default shortcut.
 
-Updates are manual: download the new DMG and replace the app. Automatic updates are not yet available.
-Tips are optional.
+### Homebrew (ForIT tap, beta)
+
+The ForIT-maintained tap uses the same versioned DMG and verifies its SHA-256.
+Installation through Homebrew has not yet been verified on a Mac; the manual download above is the tested path.
+
+```sh
+brew tap foritllc/squelch https://github.com/ForITLLC/MeetingSquelch
+brew install --cask foritllc/squelch/squelch
+```
+
+To update a Homebrew installation, run `brew update && brew upgrade --cask squelch`.
+Otherwise, download the new DMG and replace the app. Squelch does not update itself. Tips are optional.
 
 ## Features
 
