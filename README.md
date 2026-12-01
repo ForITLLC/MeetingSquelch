@@ -1,40 +1,80 @@
-# ForIT Squelch
+<p align="center"><img src="assets/icon/Squelch-mac-1024.png" alt="Squelch app icon" width="112"></p>
 
-Squelch is a call mute for the Mac. One shortcut, **Control + Option + Command + M**, mutes you inside the
-call app, so the other people on the call see that you are muted. With no call up it mutes the Mac's
-microphone instead.
+# Squelch
 
-## What works today
+**Mute your call from anywhere on your Mac.** One global shortcut presses the mute control inside
+Microsoft Teams, so the other people on the call see your mute state. Outside a call, it controls
+your Mac's microphone.
 
-- **Microsoft Teams, the desktop app,** is the call app tested in real calls. Squelch presses Teams' mute button
-  through the macOS Accessibility API, or sends Teams its own mute shortcut when the button does not respond.
-- **No call:** the shortcut flips the default microphone's own mute switch.
-- **Menu bar:** during a call, a strip with the call's microphone, camera and leave controls.
+[![Download for Mac](https://img.shields.io/badge/Download%20for%20Mac-latest%20release-2563eb?style=for-the-badge)](https://github.com/ForITLLC/MeetingSquelch/releases/latest)
+[Website](https://squelch.forit.io/) · [Release notes](https://github.com/ForITLLC/MeetingSquelch/releases) · [Report an issue](https://github.com/ForITLLC/MeetingSquelch/issues)
 
-## In the source, not tested in a real call yet
+![Illustration of Squelch's menu bar showing a Teams call before and after muting with Control + Option + Command + M](assets/menu-bar-demo.svg)
 
-- Routes for the Zoom, Webex, Slack, Discord and FaceTime desktop apps.
-- Browser calls (Google Meet, Microsoft Teams, Zoom and Webex in Chrome or Edge tabs) through the browser
-  extension in `extension/`, which talks to the app over a WebSocket on 127.0.0.1 only. The extension is not in
-  the Chrome Web Store or Edge Add-ons; to try it, load it from this source (below).
-- An iPhone, iPad, Apple Watch and Apple Vision Pro remote (`ios/`), which is not released. It pairs with the Mac by QR code over the local network
-  (`docs/remote-protocol.md`). Its server on the Mac, port 47214, stays closed until you choose **Pair iPhone…**
-  in Squelch's menu; **Turn Off iPhone Remote** closes it again.
+*Illustrated menu bar states, not a live-call screenshot.*
 
-## Download
+## Install
 
-Squelch is free and open source under GPL-3.0-only. Build it yourself, or download the signed and
-notarized Mac build from this repository's Releases page. It does not update itself, so check Releases
-for new versions.
+Free, signed with ForIT's Developer ID and notarized by Apple. The Mac build targets macOS 14.2 or
+later, Apple silicon and Intel; older macOS versions have not been verified in real calls.
 
-The signed iPhone and iPad build is 99¢ (USD) on the App Store once released; it is currently in review.
-The native Apple Vision Pro build is not yet available.
+1. Download **Squelch.dmg** from the [latest release](https://github.com/ForITLLC/MeetingSquelch/releases/latest).
+2. Open the DMG, drag Squelch to Applications, and open it.
+3. Allow Squelch in System Settings → Privacy & Security → Accessibility.
+4. Press **Control + Option + Command + M** to mute or unmute. The old Shift chord is retained as a
+   compatibility alias when using the default shortcut.
 
-Tips are welcome.
+Updates are manual: download the new DMG and replace the app. Automatic updates are not yet available.
+Tips are optional.
+
+## Features
+
+- **Global shortcut:** no need to switch to the call window first.
+- **Call-aware mute:** mute inside the call app itself; Squelch follows the app's own mute state.
+- **Menu bar:** see the call and microphone state at a glance.
+- **Outside a call:** mute the default microphone using its mute switch or input volume. Some
+  microphones support neither; Squelch warns rather than claiming to have muted them.
+- **Native:** Swift and AppKit, without an Electron runtime.
+
+## Call app support
+
+| App | Status |
+| --- | --- |
+| Microsoft Teams (desktop) | Mute tested in real calls |
+| Zoom, Webex, Slack, Discord (desktop) | Beta; native routes present, not yet tested in real calls |
+| FaceTime | Beta; mute-only route, not yet tested in real calls |
+| Google Meet, Teams, Zoom and Webex in Chrome or Edge | Beta; extension required, fixture-tested only |
+
+The browser extension in `extension/` is not yet listed in Chrome Web Store or Edge Add-ons.
+To try it, load it from source using the instructions below. Camera, share and leave routes exist,
+but are not claimed as verified in real calls. The remote for iPhone, iPad, Apple Watch and Apple
+Vision Pro is not released; the iPhone/iPad build is in App Review at 99¢ (USD).
+
+## Why not just mute the Mac?
+
+| | Squelch in a tested Teams call | System microphone mute |
+| --- | --- | --- |
+| Other participants see muted status | Yes, through Teams | Not necessarily |
+| Works without focusing the call window | Yes | Yes, on supported hardware |
+| Reflects the call app's mute button | Yes | Not necessarily |
+| Outside calls | Controls the default mic if supported | Controls the system mic if supported |
+
+## Privacy
+
+No account, no analytics and no internet connections from the Mac app. The optional browser extension
+communicates over loopback only. The local-network remote listens on port 47214 only after Pair iPhone…
+is selected (or an existing paired-phone setup is enabled); Turn Off iPhone Remote closes it.
+Accessibility is needed to find and operate the call app's controls; the global shortcut itself does
+not require that permission.
+
+## Source and contributions
+
+Squelch is GPL-3.0-only. Build instructions follow below. See [CONTRIBUTING.md](CONTRIBUTING.md)
+and [SECURITY.md](SECURITY.md).
 
 ## Building the Mac app from source
 
-You need a Mac on macOS 14.2 or later with the Xcode Command Line Tools (Swift 5.9 or later), which bring
+You need a Mac on macOS 14.2 or later with full Xcode (including the App Intents metadata processor) and
 Python 3. `openssl` comes with macOS.
 
 Clone this repository (https://github.com/ForITLLC/MeetingSquelch) and, in its folder:
